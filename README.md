@@ -1,103 +1,89 @@
 # To use the Apllication Default Login details  
  - Default mail : admin@gmail.com 
  - Default pass: admin
+ - Application Link : https://personal-financila-assistan-siddu.netlify.app/
 ---
+# Finance Assistant — Fullstack (MERN)
 
-# Finance Assistant — Frontend
-
-**Purpose:** React single-page app (SPA) UI for the Finance Assistant. Talks to the backend API to list, filter, create, delete transactions and to upload receipts / bank statements for automatic parsing.
-
-This README shows how to:
-- Install and run locally (dev)
-- Build for production
-- Configure environment variables
-- Deploy to Netlify
-- Troubleshoot common issues (CORS, build errors)
+- A personal finance assistant web app to track income & expenses, upload bank statements/receipts, and view charts and summaries.
+- Built with React (frontend), Node.js + Express (backend), and MongoDB (database).
 
 ---
+# Features 
+- User authentication (JWT)
+- Create, list, delete transactions
+- Filter transactions by date/category
+- Upload PDF bank statements or receipts (OCR) → auto-parse into transactions
+-  Dashboard with charts:
+-  
+     Daily income vs. expenses &
+     Income/Expenses by category
+--- 
+# Project Structure
+personal-finance-assistant/
 
-## Prerequisites
+├── backend/       # Express + MongoDB API
 
-- Node.js (≥18 recommended) and npm installed
-- A running backend API (see backend README). While developing you can run backend on `http://localhost:5000` or use your deployed backend URL.
+│   ├── server.js
 
----
+│   ├── routes/
 
-## Project layout (important files)
+│   ├── models/
 
-frontend/
+│   └── package.json
 
-├─ package.json
+├── frontend/      # React app
 
-├─ public/
+│   ├── src/
 
-├─ src/
+│   ├── public/
 
-│ ├─ index.js
-
-│ ├─ api.js # axios instance (set baseURL here)
-
-│ ├─ components/
-
-│ │ └─ UploadCard.js
-
-│ ├─ pages/
-
-│ └─ index.css
-
-└─ .env # optional: create to store REACT_APP_API_URL
+│   └── package.json
 
 ---
 
-## Environment variables
+# Prerequisites
 
-Create a `.env` file in the **frontend** root (next to package.json).
+- Node.js ≥ 18
 
-**Important**: React only exposes variables prefixed with `REACT_APP_`.
+- MongoDB Atlas (cloud) or local MongoDB
 
-Example `.env`:
+- npm (comes with Node)
 
-REACT_APP_API_URL=https://financial-assistant-backend-4833.onrender.com/api
+--- 
+# Backend Setup (Express + MongoDB)
+## 1.Configure environment variables
+ 1. Create a .env file inside backend/:
+ - PORT=5000
+- MONGODB_URI=your_mongodb_connection_string
+- JWT_SECRET=your_secret_here
+- ALLOW_ALL_CORS=true
+- SERVE_FRONTEND=false
 
-- `REACT_APP_API_URL` — base URL for the backend API (include `/api` if your backend serves under that route).
-- After creating or changing `.env`, restart dev server.
-
-> Security: Do **not** store secrets (passwords, tokens) in front-end env. Those belong on the server.
-
----
-
-
-## Configure `src/api.js`
-
-Use the `REACT_APP_API_URL` variable. Example `src/api.js`:
-
-```js
-import axios from 'axios';
-
-const API = axios.create({
-  baseURL: process.env.REACT_APP_API_URL || 'http://localhost:5000/api',
-  timeout: 30000,
-});
-
-API.interceptors.request.use(config => {
-  const token = localStorage.getItem('token');
-  if (token) config.headers.Authorization = `Bearer ${token}`;
-  return config;
-});
-
-export default API;
-
-```
----
-## nstall & run (development)
-
-->from frontend/ directory
-
--npm install.
-
--npm start.
+ ## 2. Install & run
+ - cd backend
+- npm install
+- npm run dev   # dev with nodemon
+- Backend will run at:
+  http://localhost:5000
 
 ---
+
+# Frontend Setup (React)
+## 1. Configure environment variables
+
+- Create .env file inside frontend/:
+- REACT_APP_API_URL=http://localhost:5000/api
+- In production (Netlify), replace with your Render backend URL:
+- REACT_APP_API_URL=https://your-backend.onrender.com/api
+
+## 2. Install & run
+- cd frontend
+- npm install
+- npm start
+- Frontend will run at:
+ http://localhost:3000
+
 
 
 
